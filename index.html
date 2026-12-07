@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -12,7 +11,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fc;color:#172b4d}
 header{background:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 15px #142b4d0c;position:sticky;top:0;z-index:5}
-.logo{font-size:19px;font-weight:bold;color:#1557b8}
+.logo{font-size:18px;font-weight:bold;color:#1557b8}
 button{border:0;border-radius:10px;padding:13px 17px;background:#2463c5;color:white;font-weight:bold;font-family:inherit;cursor:pointer}
 button:disabled{opacity:.55;cursor:not-allowed}
 .container{max-width:900px;margin:25px auto;padding:0 15px}
@@ -24,12 +23,11 @@ input,textarea,select{width:100%;padding:14px;margin:8px 0 17px;border:1px solid
 textarea{min-height:120px;resize:vertical}
 .full{width:100%}
 .secondary{background:#eaf1ff;color:#2055b1}
+.google{background:#fff;color:#333;border:1px solid #dce4f0;display:flex;align-items:center;justify-content:center;gap:12px}
 .hidden{display:none!important}
 .notice{padding:13px;border-radius:10px;background:#eef4ff;margin-top:15px;line-height:1.9;overflow-wrap:anywhere}
 .success{background:#e8f8ef;color:#176b39}
 .error{background:#fff0f0;color:#a52b2b}
-.tabs{display:flex;gap:8px;margin-bottom:18px}
-.tabs button{flex:1}
 .nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
 .nav button{white-space:nowrap;flex:1}
 .small{font-size:13px;color:#718096}
@@ -48,7 +46,7 @@ footer{text-align:center;padding:25px;color:#8794a8;font-size:13px}
 
 <header>
   <div class="logo">◈ شد خارجي كايروس الاطياف</div>
-  <button id="headerButton" onclick="goAuth()">تسجيل الدخول</button>
+  <button id="headerButton" onclick="goAuth()">حسابي</button>
 </header>
 
 <main class="container">
@@ -56,35 +54,22 @@ footer{text-align:center;padding:25px;color:#8794a8;font-size:13px}
   <!-- تسجيل الدخول -->
   <section class="card" id="authCard">
     <h2>مرحباً بك</h2>
-    <p id="welcome">سجّل الدخول أو أنشئ حساباً جديداً للبدء.</p>
+    <p>سجّل الدخول إلى منصة شد خارجي كايروس الاطياف باستخدام حساب Google.</p>
 
-    <div id="authFields">
-      <div class="tabs">
-        <button type="button" onclick="showAuth('login')">تسجيل الدخول</button>
-        <button type="button" class="secondary" onclick="showAuth('register')">حساب جديد</button>
-      </div>
-
-      <label for="email">البريد الإلكتروني</label>
-      <input id="email" type="email" autocomplete="email" placeholder="example@email.com">
-
-      <label for="password">كلمة المرور</label>
-      <input id="password" type="password" minlength="8" placeholder="8 أحرف على الأقل">
-
-      <button class="full" id="authSubmit" type="button" onclick="login()">تسجيل الدخول</button>
-
-      <button class="full secondary" style="margin-top:10px" type="button" onclick="resetPassword()">
-        نسيت كلمة المرور؟
-      </button>
-    </div>
-
-    <button id="logoutBtn" class="full secondary hidden" type="button" onclick="logout()">
-      تسجيل الخروج
+    <button class="full google" id="googleButton" onclick="loginGoogle()">
+      <span style="font-size:21px;font-weight:bold;color:#4285f4">G</span>
+      المتابعة باستخدام Google
     </button>
 
     <div id="authMessage" class="notice hidden"></div>
+
+    <button id="logoutBtn" class="full secondary hidden"
+            style="margin-top:15px" onclick="logout()">
+      تسجيل الخروج
+    </button>
   </section>
 
-  <!-- واجهة المستخدم -->
+  <!-- التطبيق -->
   <section id="appArea" class="hidden">
 
     <nav class="nav">
@@ -94,11 +79,11 @@ footer{text-align:center;padding:25px;color:#8794a8;font-size:13px}
       <button onclick="showPage('tracking')">متابعة بلاغ</button>
     </nav>
 
-    <!-- الرئيسية -->
+    <!-- لوحة التحكم -->
     <section class="page" id="dashboardPage">
       <div class="card">
         <h2>لوحة التحكم</h2>
-        <p id="userWelcome">أهلاً بك في منصة شد خارجي كايروس الاطياف.</p>
+        <p id="userWelcome">أهلاً بك.</p>
 
         <div class="stats">
           <div class="stat">
@@ -121,20 +106,18 @@ footer{text-align:center;padding:25px;color:#8794a8;font-size:13px}
       <div class="card">
         <h2>عن المنصة</h2>
         <p>
-          منصة لاستقبال وإرسال البلاغات الحقيقية المتعلقة بالاحتيال الإلكتروني
+          منصة لاستقبال وإرسال البلاغات المتعلقة بالاحتيال الإلكتروني
           والمشاكل والانتهاكات داخل التطبيقات والخدمات الرقمية.
         </p>
-        <p class="small">
-          يرجى تقديم معلومات صحيحة وإرسال بلاغات تخص وقائع حقيقية فقط.
-        </p>
+        <p class="small">يرجى تقديم معلومات صحيحة عن وقائع حقيقية فقط.</p>
       </div>
     </section>
 
-    <!-- إرسال البلاغ -->
+    <!-- إرسال بلاغ -->
     <section class="page hidden" id="sendPage">
       <div class="card">
         <h2>إرسال بلاغ جديد</h2>
-        <p class="small">املأ البيانات بدقة. سيتم إرسال بلاغ واحد عند الضغط على الزر.</p>
+        <p class="small">سيتم إرسال بلاغ واحد عند الضغط على الزر.</p>
 
         <form id="reportForm">
 
@@ -183,13 +166,12 @@ footer{text-align:center;padding:25px;color:#8794a8;font-size:13px}
     <section class="page hidden" id="reportsPage">
       <div class="card">
         <h2>بلاغاتي</h2>
-        <p class="small">البلاغات التي أرسلتها من حسابك.</p>
         <button class="full secondary" onclick="loadReports()">تحديث البلاغات</button>
         <div id="myReports">جارٍ التحميل...</div>
       </div>
     </section>
 
-    <!-- متابعة البلاغ -->
+    <!-- متابعة -->
     <section class="page hidden" id="trackingPage">
       <div class="card">
         <h2>متابعة البلاغ</h2>
@@ -211,16 +193,14 @@ footer{text-align:center;padding:25px;color:#8794a8;font-size:13px}
 <script>
 const SUPABASE_URL = "https://dsmhbqqchqepsrmpcwke.supabase.co";
 
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzbWhicXFjaHFlcHNybXBjd2tlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTQxNzIsImV4cCI6MjExMjE5MDE3Mn0.4jGxHq4XxJI2eeA61ZLNRoN1aVmsFxyJ-kVbw1jyh2c";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJkc21oYnFxY2hxZXBzc m1wY3drZSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2NjE0MTcyLCJleHAiOjIxMTIxOTAxNzJ9";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJkc21oYnFxY2hxZXBzc m1wY3drZSIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2NjE0MTcyLCJleHAiOjIxMTIxOTAxNzJ9"
 );
 
 let currentUser = null;
-let authMode = "login";
-let reportsCache = [];
 
 const statusNames = {
   pending: "قيد الانتظار",
@@ -254,132 +234,80 @@ function showPage(page) {
   document.getElementById(page + "Page").classList.remove("hidden");
   window.scrollTo({top:0, behavior:"smooth"});
 
-  if (page === "reports") loadReports();
-  if (page === "dashboard") loadReports();
+  if (page === "reports" || page === "dashboard") loadReports();
 }
 
-function showAuth(mode) {
-  authMode = mode;
-
-  const btn = document.getElementById("authSubmit");
-  btn.textContent = mode === "login" ? "تسجيل الدخول" : "إنشاء حساب جديد";
-  btn.onclick = mode === "login" ? login : register;
-
-  document.getElementById("password").autocomplete =
-    mode === "login" ? "current-password" : "new-password";
-
-  document.getElementById("authMessage").classList.add("hidden");
-}
-
-async function register() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || password.length < 8) {
-    message("authMessage", "أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.", "error");
-    return;
-  }
-
-  const btn = document.getElementById("authSubmit");
+// تسجيل الدخول بجوجل
+async function loginGoogle() {
+  const btn = document.getElementById("googleButton");
   btn.disabled = true;
+  btn.textContent = "جارٍ الانتقال إلى Google...";
 
   try {
-    const {data, error} = await db.auth.signUp({email, password});
-    if (error) throw error;
-
-    if (data.session) {
-      message("authMessage", "تم إنشاء الحساب بنجاح.", "success");
-    } else {
-      message("authMessage", "تم إنشاء الحساب. افحص بريدك الإلكتروني لتأكيد التسجيل.", "success");
-    }
-  } catch (error) {
-    message("authMessage", error.message, "error");
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    message("authMessage", "أدخل البريد الإلكتروني وكلمة المرور.", "error");
-    return;
-  }
-
-  const btn = document.getElementById("authSubmit");
-  btn.disabled = true;
-
-  try {
-    const {error} = await db.auth.signInWithPassword({email, password});
-    if (error) throw error;
-  } catch (error) {
-    message("authMessage", error.message, "error");
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-async function resetPassword() {
-  const email = document.getElementById("email").value.trim();
-
-  if (!email) {
-    message("authMessage", "أدخل بريدك الإلكتروني أولاً.", "error");
-    return;
-  }
-
-  try {
-    const {error} = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: location.origin + location.pathname
+    const {error} = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: location.origin + location.pathname
+      }
     });
+
     if (error) throw error;
-    message("authMessage", "إذا كان البريد مسجلاً، سيصلك رابط استعادة كلمة المرور.", "success");
+
   } catch (error) {
-    message("authMessage", error.message, "error");
+    message("authMessage", "تعذر تسجيل الدخول: " + error.message, "error");
+    btn.disabled = false;
+    btn.innerHTML = '<span style="font-size:21px;font-weight:bold;color:#4285f4">G</span> المتابعة باستخدام Google';
   }
 }
 
+// تسجيل الخروج
 async function logout() {
   const {error} = await db.auth.signOut();
+
   if (error) {
     message("authMessage", error.message, "error");
   }
 }
 
+// تحديث الواجهة
 function updateUserInterface() {
-  const authFields = document.getElementById("authFields");
-  const logoutBtn = document.getElementById("logoutBtn");
   const appArea = document.getElementById("appArea");
+  const authCard = document.getElementById("authCard");
+  const logoutBtn = document.getElementById("logoutBtn");
   const headerButton = document.getElementById("headerButton");
 
   if (currentUser) {
-    document.getElementById("welcome").textContent =
-      "تم تسجيل الدخول: " + currentUser.email;
-
     document.getElementById("userWelcome").textContent =
-      "مرحباً بك، " + currentUser.email;
+      "مرحباً بك، " + (currentUser.email || "مستخدم Google");
 
-    authFields.classList.add("hidden");
+    authCard.querySelector("h2").textContent = "تم تسجيل الدخول";
+    authCard.querySelector("p").textContent =
+      "أنت مسجل الدخول باستخدام حساب Google.";
+
+    document.getElementById("googleButton").classList.add("hidden");
     logoutBtn.classList.remove("hidden");
     appArea.classList.remove("hidden");
     headerButton.textContent = "لوحة التحكم";
 
     showPage("dashboard");
-  } else {
-    document.getElementById("welcome").textContent =
-      "سجّل الدخول أو أنشئ حساباً جديداً للبدء.";
 
-    authFields.classList.remove("hidden");
+  } else {
+    authCard.querySelector("h2").textContent = "مرحباً بك";
+    authCard.querySelector("p").textContent =
+      "سجّل الدخول إلى منصة شد خارجي كايروس الاطياف باستخدام حساب Google.";
+
+    document.getElementById("googleButton").classList.remove("hidden");
+    document.getElementById("googleButton").disabled = false;
+    document.getElementById("googleButton").innerHTML =
+      '<span style="font-size:21px;font-weight:bold;color:#4285f4">G</span> المتابعة باستخدام Google';
+
     logoutBtn.classList.add("hidden");
     appArea.classList.add("hidden");
     headerButton.textContent = "تسجيل الدخول";
-
-    document.getElementById("myReports").textContent =
-      "سجّل الدخول لعرض بلاغاتك.";
   }
 }
 
+// تحميل الجلسة
 async function initializeApp() {
   const {data, error} = await db.auth.getSession();
 
@@ -397,12 +325,12 @@ db.auth.onAuthStateChange((_event, session) => {
   updateUserInterface();
 });
 
-// إرسال البلاغ عبر الدالة الجديدة
+// إرسال البلاغ
 async function submitReport(event) {
   event.preventDefault();
 
   if (!currentUser) {
-    message("reportMessage", "يرجى تسجيل الدخول أولاً.", "error");
+    message("reportMessage", "يرجى تسجيل الدخول باستخدام Google أولاً.", "error");
     goAuth();
     return;
   }
@@ -445,7 +373,7 @@ async function submitReport(event) {
 
     message(
       "reportMessage",
-      "تم قبول طلب الإرسال من مزود البريد. رقم التتبع: " +
+      "قبل مزود البريد طلب الإرسال. رقم التتبع: " +
       data.tracking_code +
       ". هذا لا يؤكد وصول الرسالة إلى صندوق المستلم.",
       "success"
@@ -464,7 +392,7 @@ async function submitReport(event) {
 
 document.getElementById("reportForm").addEventListener("submit", submitReport);
 
-// تحميل البلاغات والإحصائيات
+// تحميل البلاغات
 async function loadReports() {
   const box = document.getElementById("myReports");
 
@@ -483,22 +411,22 @@ async function loadReports() {
 
     if (error) throw error;
 
-    reportsCache = data || [];
+    const reports = data || [];
 
-    document.getElementById("totalCount").textContent = reportsCache.length;
+    document.getElementById("totalCount").textContent = reports.length;
     document.getElementById("acceptedCount").textContent =
-      reportsCache.filter(r => r.email_status === "accepted").length;
+      reports.filter(r => r.email_status === "accepted").length;
     document.getElementById("failedCount").textContent =
-      reportsCache.filter(r => r.email_status === "failed").length;
+      reports.filter(r => r.email_status === "failed").length;
 
-    if (reportsCache.length === 0) {
+    if (reports.length === 0) {
       box.textContent = "لا توجد بلاغات حتى الآن.";
       return;
     }
 
     box.replaceChildren();
 
-    reportsCache.forEach(report => {
+    reports.forEach(report => {
       const card = document.createElement("div");
       card.className = "report-item";
 
@@ -573,7 +501,6 @@ async function trackReport() {
   }
 }
 
-showAuth("login");
 initializeApp();
 </script>
 </body>
