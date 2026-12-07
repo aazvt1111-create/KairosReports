@@ -1,1 +1,219 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كايروس للأطياف | منصة البلاغات</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f4f7fc;color:#182b49}
+header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #0000000a}
+.logo{font-size:21px;font-weight:bold;color:#2463d5}
+button{border:0;border-radius:10px;padding:13px 20px;background:#2463d5;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.hero{text-align:center;padding:65px 18px 45px;background:linear-gradient(140deg,#e8f1ff,#fff)}
+.hero h1{font-size:32px;color:#194b9e}
+.hero p{color:#66758d;line-height:2}
+.container{max-width:720px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:25px;border-radius:17px;box-shadow:0 5px 25px #18345a0b;margin-bottom:20px}
+h2{font-size:21px;margin-top:0}
+input,textarea,select{width:100%;padding:14px;margin:8px 0 17px;border:1px solid #dce4f0;border-radius:9px;font-family:inherit;font-size:15px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+label{font-weight:bold;font-size:14px}
+.full{width:100%}
+.secondary{background:#eaf1ff;color:#2055b1}
+.status{padding:12px;background:#eef4ff;border-radius:9px;margin-top:12px;line-height:1.8;overflow-wrap:anywhere}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#8190a5;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">◈ كايروس للأطياف</div>
+<button id="loginBtn" onclick="login()">دخول Google</button>
+</header>
+
+<section class="hero">
+<h1>منصة كايروس للأطياف</h1>
+<p>منصة مخصصة لاستقبال البلاغات عن الاحتيال والمشاكل داخل التطبيقات والخدمات الرقمية.</p>
+<button onclick="document.getElementById('report').scrollIntoView({behavior:'smooth'})">تقديم بلاغ</button>
+</section>
+
+<main class="container">
+
+<div class="card">
+<h2>مرحباً بك 👋</h2>
+<p id="welcome">سجّل الدخول حتى تتمكن من تقديم بلاغ ومتابعته.</p>
+<button class="secondary" onclick="login()">تسجيل الدخول بحساب Google</button>
+<button id="logoutBtn" class="secondary hidden" onclick="logout()">تسجيل الخروج</button>
+</div>
+
+<div class="card" id="report">
+<h2>تقديم بلاغ جديد</h2>
+<form id="reportForm">
+<label>اسم التطبيق أو الشركة</label>
+<input id="appName" required maxlength="100" placeholder="مثال: اسم التطبيق">
+
+<label>نوع البلاغ</label>
+<select id="reportType" required>
+<option value="">اختر نوع البلاغ</option>
+<option>احتيال إلكتروني</option>
+<option>سرقة حساب</option>
+<option>مشكلة تقنية</option>
+<option>انتهاك أو إساءة استخدام</option>
+<option>أخرى</option>
+</select>
+
+<label>عنوان البلاغ</label>
+<input id="title" required maxlength="150" placeholder="اكتب عنواناً مختصراً">
+
+<label>تفاصيل البلاغ</label>
+<textarea id="description" required maxlength="5000" placeholder="اشرح المشكلة بالتفصيل..."></textarea>
+
+<button class="full" id="submitBtn" type="submit">إرسال البلاغ</button>
+</form>
+<div id="result" class="status hidden"></div>
+</div>
+
+<div class="card">
+<h2>متابعة البلاغ</h2>
+<p>أدخل رقم التتبع لمعرفة حالة بلاغك.</p>
+<input id="tracking" placeholder="مثال: KAI-123456">
+<button class="full" onclick="trackReport()">متابعة البلاغ</button>
+<div id="trackingResult" class="status hidden"></div>
+</div>
+
+</main>
+
+<footer>
+كايروس للأطياف © 2026<br>
+منصة لاستقبال البلاغات ومراجعتها
+</footer>
+
+<script>
+const SUPABASE_URL = "ضع_رابط_مشروعك_هنا";
+const SUPABASE_ANON_KEY = "ضع_مفتاح_النشر_العام_هنا";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+let currentUser = null;
+
+async function login(){
+  const {error} = await db.auth.signInWithOAuth({
+    provider:'google',
+    options:{redirectTo:location.origin + location.pathname}
+  });
+  if(error) alert(error.message);
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+async function loadUser(){
+  const {data} = await db.auth.getUser();
+  currentUser = data.user;
+  const welcome = document.getElementById('welcome');
+  const loginBtn = document.getElementById('loginBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+
+  if(currentUser){
+    welcome.textContent = 'أهلاً بك، ' + (currentUser.email || 'مستخدمنا');
+    loginBtn.classList.add('hidden');
+    logoutBtn.classList.remove('hidden');
+  }else{
+    welcome.textContent = 'سجّل الدخول حتى تتمكن من تقديم بلاغ ومتابعته.';
+    loginBtn.classList.remove('hidden');
+    logoutBtn.classList.add('hidden');
+  }
+}
+
+db.auth.onAuthStateChange(() => {
+  loadUser();
+});
+
+loadUser();
+
+document.getElementById('reportForm').addEventListener('submit',async(e)=>{
+  e.preventDefault();
+
+  if(!currentUser){
+    alert('يرجى تسجيل الدخول أولاً');
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  const result = document.getElementById('result');
+  btn.disabled = true;
+  btn.textContent = 'جارٍ إرسال البلاغ...';
+
+  const trackingCode = 'KAI-' + Date.now().toString().slice(-8);
+
+  const {error} = await db.from('reports').insert({
+    tracking_code:trackingCode,
+    user_id:currentUser.id,
+    app_name:document.getElementById('appName').value.trim(),
+    report_type:document.getElementById('reportType').value,
+    title:document.getElementById('title').value.trim(),
+    description:document.getElementById('description').value.trim()
+  });
+
+  btn.disabled = false;
+  btn.textContent = 'إرسال البلاغ';
+
+  if(error){
+    result.textContent = 'تعذر إرسال البلاغ: ' + error.message;
+  }else{
+    result.textContent = 'تم إرسال بلاغك بنجاح. رقم التتبع: ' + trackingCode + ' — احتفظ بهذا الرقم.';
+    document.getElementById('reportForm').reset();
+  }
+  result.classList.remove('hidden');
+});
+
+async function trackReport(){
+  const code = document.getElementById('tracking').value.trim();
+  const output = document.getElementById('trackingResult');
+
+  if(!currentUser){
+    output.textContent = 'سجّل الدخول أولاً لمتابعة بلاغاتك.';
+    output.classList.remove('hidden');
+    return;
+  }
+
+  if(!code){
+    output.textContent = 'يرجى إدخال رقم التتبع.';
+    output.classList.remove('hidden');
+    return;
+  }
+
+  const {data,error} = await db.from('reports')
+    .select('tracking_code,title,status,created_at')
+    .eq('tracking_code',code)
+    .maybeSingle();
+
+  if(error || !data){
+    output.textContent = 'لم يتم العثور على البلاغ ضمن بلاغات حسابك.';
+  }else{
+    const states = {
+      pending:'قيد الانتظار',
+      reviewing:'قيد المراجعة',
+      accepted:'تم قبول البلاغ',
+      rejected:'تم رفض البلاغ'
+    };
+    output.textContent =
+      'عنوان البلاغ: ' + data.title +
+      ' | الحالة: ' + (states[data.status] || data.status);
+  }
+  output.classList.remove('hidden');
+}
+</script>
+</body>
+</html>
+
