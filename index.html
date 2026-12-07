@@ -1,550 +1,390 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>شد خارجي كايروس الاطياف</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شد خارجي كايروس الاطياف</title>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Tahoma, Arial, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: #f4f6fb;
-      color: #202638;
-    }
-
-    header {
-      background: #fff;
-      padding: 22px 15px;
-      text-align: center;
-      border-bottom: 1px solid #e7eaf0;
-    }
-
-    header h1 {
-      margin: 0;
-      color: #3157d5;
-      font-size: 23px;
-    }
-
-    header p {
-      color: #778096;
-      margin-bottom: 0;
-      font-size: 13px;
-    }
-
-    .container {
-      width: 92%;
-      max-width: 650px;
-      margin: 25px auto;
-    }
-
-    .card {
-      background: white;
-      padding: 22px;
-      border-radius: 16px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 18px rgba(0,0,0,.045);
-    }
-
-    h2 {
-      font-size: 19px;
-      margin-top: 0;
-      color: #26334d;
-    }
-
-    label {
-      display: block;
-      margin: 15px 0 7px;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #dce1eb;
-      border-radius: 9px;
-      background: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: #3157d5;
-    }
-
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    button {
-      width: 100%;
-      border: 0;
-      padding: 14px;
-      margin-top: 15px;
-      border-radius: 9px;
-      background: #3157d5;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
-    .google {
-      background: #fff;
-      color: #303846;
-      border: 1px solid #dce1eb;
-    }
-
-    .logout {
-      background: #e94d58;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .message {
-      padding: 12px;
-      margin-top: 14px;
-      border-radius: 9px;
-      font-size: 13px;
-      line-height: 1.7;
-      display: none;
-      overflow-wrap: anywhere;
-    }
-
-    .success {
-      background: #e8f8ef;
-      color: #16733c;
-      display: block;
-    }
-
-    .error {
-      background: #fff0f0;
-      color: #b42330;
-      display: block;
-    }
-
-    .report {
-      border: 1px solid #e6e9f0;
-      border-radius: 10px;
-      padding: 13px;
-      margin-top: 12px;
-      line-height: 1.8;
-      font-size: 13px;
-    }
-
-    .muted {
-      color: #7b8497;
-      font-size: 12px;
-    }
-
-    .status {
-      color: #3157d5;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      color: #8991a2;
-      font-size: 12px;
-      padding: 20px;
-    }
-  </style>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:#f4f6fb;color:#202638}
+header{background:#fff;padding:22px 15px;text-align:center;border-bottom:1px solid #e7eaf0}
+header h1{margin:0;color:#3157d5;font-size:23px}
+header p{color:#778096;margin-bottom:0;font-size:13px}
+.container{width:92%;max-width:650px;margin:25px auto}
+.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 4px 18px rgba(0,0,0,.045)}
+h2{font-size:19px;margin-top:0;color:#26334d}
+label{display:block;margin:15px 0 7px;font-size:14px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dce1eb;border-radius:9px;background:#fff;font-size:14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#3157d5}
+textarea{min-height:115px;resize:vertical}
+button{width:100%;border:0;padding:14px;margin-top:15px;border-radius:9px;background:#3157d5;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.google{background:#fff;color:#303846;border:1px solid #dce1eb}
+.logout{background:#e94d58}
+.gmail{background:#16834a}
+.disconnect{background:#737d90}
+.hidden{display:none!important}
+.message{padding:12px;margin-top:14px;border-radius:9px;font-size:13px;line-height:1.7;display:none;overflow-wrap:anywhere}
+.success{background:#e8f8ef;color:#16733c;display:block}
+.error{background:#fff0f0;color:#b42330;display:block}
+.report{border:1px solid #e6e9f0;border-radius:10px;padding:13px;margin-top:12px;line-height:1.8;font-size:13px}
+.muted{color:#7b8497;font-size:12px}
+.status{color:#3157d5;font-weight:bold}
+footer{text-align:center;color:#8991a2;font-size:12px;padding:20px}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>شد خارجي كايروس الاطياف</h1>
-  <p>منصة استقبال ومراجعة البلاغات</p>
+<h1>شد خارجي كايروس الاطياف</h1>
+<p>منصة استقبال ومراجعة البلاغات</p>
 </header>
 
 <div class="container">
 
-  <section id="loginSection" class="card">
-    <h2>مرحباً بك</h2>
-    <p class="muted">سجّل الدخول باستخدام حساب Google للمتابعة.</p>
-    <button class="google" id="googleBtn">
-      تسجيل الدخول باستخدام Google
-    </button>
-    <div id="loginMessage" class="message"></div>
-  </section>
+<section id="loginSection" class="card">
+<h2>مرحباً بك</h2>
+<p class="muted">سجّل الدخول باستخدام حساب Google للمتابعة.</p>
+<button class="google" id="googleBtn">تسجيل الدخول باستخدام Google</button>
+<div id="loginMessage" class="message"></div>
+</section>
 
-  <section id="appSection" class="hidden">
+<section id="appSection" class="hidden">
 
-    <div class="card">
-      <h2>حسابك</h2>
-      <div id="userEmail" class="muted"></div>
-      <button class="logout" id="logoutBtn">تسجيل الخروج</button>
-    </div>
+<div class="card">
+<h2>حسابك</h2>
+<div id="userEmail" class="muted"></div>
+<button class="logout" id="logoutBtn">تسجيل الخروج</button>
+</div>
 
-    <div class="card">
-      <h2>إرسال بلاغ جديد</h2>
+<div class="card">
+<h2>ربط حساب Gmail</h2>
+<p class="muted">اربط حساب Gmail الخاص بك حتى تتمكن من إرسال البلاغات من بريدك الشخصي.</p>
+<div id="gmailStatus" class="muted">جارٍ التحقق من حالة الربط...</div>
+<button class="gmail" id="connectGmailBtn">ربط حساب Gmail</button>
+<div id="gmailMessage" class="message"></div>
+</div>
 
-      <form id="reportForm">
+<div class="card">
+<h2>إرسال بلاغ جديد</h2>
 
-        <label for="recipient">إيميل الشركة المستقبِلة</label>
-        <input
-          id="recipient"
-          type="email"
-          placeholder="example@company.com"
-          required
-        >
+<form id="reportForm">
 
-        <label for="appName">اسم التطبيق أو الشركة</label>
-        <input
-          id="appName"
-          type="text"
-          placeholder="اكتب اسم التطبيق أو الشركة"
-          required
-        >
+<label for="recipient">إيميل الشركة المستقبِلة</label>
+<input id="recipient" type="email" placeholder="example@company.com" required>
 
-        <label for="reportType">نوع البلاغ</label>
-        <select id="reportType" required>
-          <option value="">اختر نوع البلاغ</option>
-          <option value="اشتباه احتيال">اشتباه احتيال</option>
-          <option value="مشكلة تقنية">مشكلة تقنية</option>
-          <option value="إساءة استخدام">إساءة استخدام</option>
-          <option value="مشكلة أمنية">مشكلة أمنية</option>
-          <option value="أخرى">أخرى</option>
-        </select>
+<label for="appName">اسم التطبيق أو الشركة</label>
+<input id="appName" type="text" placeholder="اكتب اسم التطبيق أو الشركة" required>
 
-        <label for="title">عنوان البلاغ</label>
-        <input
-          id="title"
-          type="text"
-          placeholder="اكتب عنواناً واضحاً"
-          required
-        >
+<label for="reportType">نوع البلاغ</label>
+<select id="reportType" required>
+<option value="">اختر نوع البلاغ</option>
+<option value="اشتباه احتيال">اشتباه احتيال</option>
+<option value="مشكلة تقنية">مشكلة تقنية</option>
+<option value="إساءة استخدام">إساءة استخدام</option>
+<option value="مشكلة أمنية">مشكلة أمنية</option>
+<option value="أخرى">أخرى</option>
+</select>
 
-        <label for="description">تفاصيل البلاغ</label>
-        <textarea
-          id="description"
-          placeholder="اشرح المشكلة بالتفصيل وبمعلومات صحيحة..."
-          required
-        ></textarea>
+<label for="title">عنوان البلاغ</label>
+<input id="title" type="text" placeholder="اكتب عنواناً واضحاً" required>
 
-        <label for="evidence">رابط دليل أو صورة (اختياري)</label>
-        <input
-          id="evidence"
-          type="url"
-          placeholder="https://example.com"
-        >
+<label for="description">تفاصيل البلاغ</label>
+<textarea id="description" placeholder="اشرح المشكلة بالتفصيل وبمعلومات صحيحة..." required></textarea>
 
-        <button type="submit" id="submitBtn">
-          إرسال البلاغ للمراجعة
-        </button>
+<label for="evidence">رابط دليل أو صورة (اختياري)</label>
+<input id="evidence" type="url" placeholder="https://example.com">
 
-        <div id="reportMessage" class="message"></div>
+<button type="submit" id="submitBtn">مراجعة وإرسال البلاغ عبر Gmail</button>
+<div id="reportMessage" class="message"></div>
 
-      </form>
-    </div>
+</form>
+</div>
 
-    <div class="card">
-      <h2>سجل بلاغاتي</h2>
-      <button id="refreshBtn">تحديث السجل</button>
-      <div id="reportsList">
-        <p class="muted">سيظهر سجل بلاغاتك هنا.</p>
-      </div>
-    </div>
+<div class="card">
+<h2>سجل بلاغاتي</h2>
+<button id="refreshBtn">تحديث السجل</button>
+<div id="reportsList"><p class="muted">سيظهر سجل بلاغاتك هنا.</p></div>
+</div>
 
-  </section>
+</section>
 </div>
 
 <footer>
-  شد خارجي كايروس الاطياف
-  <br>
-  منصة مخصصة للبلاغات الحقيقية والمراجعة
+شد خارجي كايروس الاطياف
+<br>
+منصة مخصصة للبلاغات الحقيقية والمراجعة
 </footer>
 
 <script>
-  const SUPABASE_URL =
-    "https://dsmhbqqchqepsrmpcwke.supabase.co";
+const SUPABASE_URL = "https://dsmhbqqchqepsrmpcwke.supabase.co";
 
-  const SUPABASE_ANON_KEY =
-    "sb_publishable_2qDAipaDfXGp6PfkLf6PJw_Fq-jhJXQ";
+const SUPABASE_ANON_KEY =
+"sb_publishable_2qDAipaDfXGp6PfkLf6PJw_Fq-jhJXQ";
 
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-  );
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 
-  const loginSection = document.getElementById("loginSection");
-  const appSection = document.getElementById("appSection");
-  const googleBtn = document.getElementById("googleBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const userEmail = document.getElementById("userEmail");
-  const reportForm = document.getElementById("reportForm");
-  const submitBtn = document.getElementById("submitBtn");
-  const reportMessage = document.getElementById("reportMessage");
-  const loginMessage = document.getElementById("loginMessage");
-  const reportsList = document.getElementById("reportsList");
+const $ = id => document.getElementById(id);
 
-  let currentUser = null;
+let currentUser = null;
+let gmailConnected = false;
 
-  function showMessage(element, message, type) {
-    element.textContent = message;
-    element.className = "message " + type;
+function showMessage(element, message, type) {
+  element.textContent = message;
+  element.className = "message " + type;
+}
+
+function clearMessage(element) {
+  element.textContent = "";
+  element.className = "message";
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function updateInterface(user) {
+  currentUser = user;
+
+  if (user) {
+    $("loginSection").classList.add("hidden");
+    $("appSection").classList.remove("hidden");
+    $("userEmail").textContent = user.email || "تم تسجيل الدخول";
+    checkGmailConnection();
+    loadReports();
+  } else {
+    $("loginSection").classList.remove("hidden");
+    $("appSection").classList.add("hidden");
+    $("userEmail").textContent = "";
+    gmailConnected = false;
+  }
+}
+
+async function checkLogin() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage($("loginMessage"), error.message, "error");
+    return;
   }
 
-  function clearMessage(element) {
-    element.textContent = "";
-    element.className = "message";
+  updateInterface(data.session?.user || null);
+}
+
+async function checkGmailConnection() {
+  gmailConnected = false;
+  $("gmailStatus").textContent = "حالة ربط Gmail: غير متحقق منها";
+  $("connectGmailBtn").textContent = "ربط حساب Gmail";
+
+  const params = new URLSearchParams(window.location.search);
+  const gmailResult = params.get("gmail");
+
+  if (gmailResult === "connected") {
+    showMessage($("gmailMessage"), "تم ربط Gmail بنجاح.", "success");
+    history.replaceState({}, document.title, window.location.pathname);
+  } else if (gmailResult === "failed") {
+    showMessage($("gmailMessage"), "تعذر ربط Gmail. تحقق من إعدادات Google وحاول مجدداً.", "error");
+    history.replaceState({}, document.title, window.location.pathname);
   }
+}
 
-  function updateInterface(user) {
-    currentUser = user;
+$("googleBtn").addEventListener("click", async () => {
+  clearMessage($("loginMessage"));
+  $("googleBtn").disabled = true;
+  $("googleBtn").textContent = "جارٍ فتح Google...";
 
-    if (user) {
-      loginSection.classList.add("hidden");
-      appSection.classList.remove("hidden");
-      userEmail.textContent = user.email || "تم تسجيل الدخول";
-      loadReports();
-    } else {
-      loginSection.classList.remove("hidden");
-      appSection.classList.add("hidden");
-      userEmail.textContent = "";
-    }
-  }
+  try {
+    const redirectUrl = window.location.origin + window.location.pathname;
 
-  async function checkLogin() {
-    const { data, error } = await db.auth.getSession();
-
-    if (error) {
-      showMessage(loginMessage, error.message, "error");
-      return;
-    }
-
-    updateInterface(data.session?.user || null);
-  }
-
-  googleBtn.addEventListener("click", async () => {
-    clearMessage(loginMessage);
-    googleBtn.disabled = true;
-    googleBtn.textContent = "جارٍ فتح Google...";
-
-    try {
-      const redirectUrl =
-        window.location.origin + window.location.pathname;
-
-      const { error } = await db.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: redirectUrl
-        }
-      });
-
-      if (error) {
-        showMessage(loginMessage, error.message, "error");
-        googleBtn.disabled = false;
-        googleBtn.textContent = "تسجيل الدخول باستخدام Google";
-      }
-
-    } catch (error) {
-      showMessage(loginMessage, error.message, "error");
-      googleBtn.disabled = false;
-      googleBtn.textContent = "تسجيل الدخول باستخدام Google";
-    }
-  });
-
-  db.auth.onAuthStateChange((event, session) => {
-    updateInterface(session?.user || null);
-  });
-
-  logoutBtn.addEventListener("click", async () => {
-    const { error } = await db.auth.signOut();
-
-    if (error) {
-      alert("تعذر تسجيل الخروج: " + error.message);
-    } else {
-      updateInterface(null);
-    }
-  });
-
-  reportForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    clearMessage(reportMessage);
-
-    if (!currentUser) {
-      showMessage(
-        reportMessage,
-        "يرجى تسجيل الدخول أولاً.",
-        "error"
-      );
-      return;
-    }
-
-    const reportData = {
-      recipient_email: document.getElementById("recipient").value.trim(),
-      app_name: document.getElementById("appName").value.trim(),
-      report_type: document.getElementById("reportType").value,
-      title: document.getElementById("title").value.trim(),
-      description: document.getElementById("description").value.trim(),
-      evidence_url: document.getElementById("evidence").value.trim() || null
-    };
-
-    if (
-      !reportData.recipient_email ||
-      !reportData.app_name ||
-      !reportData.report_type ||
-      !reportData.title ||
-      !reportData.description
-    ) {
-      showMessage(
-        reportMessage,
-        "يرجى ملء جميع الحقول المطلوبة.",
-        "error"
-      );
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "جارٍ إرسال البلاغ...";
-
-    try {
-      const { data, error } = await db.functions.invoke(
-        "smart-responder-new",
-        {
-          body: reportData
-        }
-      );
-
-      if (error) {
-        throw error;
-      }
-
-      const trackingCode =
-        data?.tracking_code ||
-        data?.report?.tracking_code ||
-        "";
-
-      let successText =
-        "تم استلام طلب البلاغ من النظام بنجاح.";
-
-      if (trackingCode) {
-        successText += " رقم التتبع: " + trackingCode;
-      }
-
-      if (data?.email_status === "accepted") {
-        successText +=
-          " وقد قبل مزود البريد طلب الإرسال، وهذا لا يؤكد وصول الرسالة إلى صندوق الشركة.";
-      } else if (data?.email_status === "failed") {
-        successText +=
-          " لكن إرسال البريد لم ينجح. راجع إعدادات البريد.";
-      } else {
-        successText +=
-          " حالة إرسال البريد تحتاج إلى مراجعة.";
-      }
-
-      showMessage(reportMessage, successText, "success");
-
-      reportForm.reset();
-      await loadReports();
-
-    } catch (error) {
-      console.error(error);
-
-      showMessage(
-        reportMessage,
-        "تعذر إرسال البلاغ: " +
-        (error.message || "حدث خطأ غير معروف"),
-        "error"
-      );
-
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "إرسال البلاغ للمراجعة";
-    }
-  });
-
-  async function loadReports() {
-    if (!currentUser) return;
-
-    reportsList.innerHTML =
-      '<p class="muted">جارٍ تحميل البلاغات...</p>';
-
-    const { data, error } = await db
-      .from("reports")
-      .select("tracking_code, app_name, report_type, title, status, created_at, email_status")
-      .eq("user_id", currentUser.id)
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      reportsList.innerHTML =
-        '<p class="muted">تعذر تحميل السجل: ' +
-        escapeHtml(error.message) +
-        '</p>';
-      return;
-    }
-
-    if (!data || data.length === 0) {
-      reportsList.innerHTML =
-        '<p class="muted">لا توجد بلاغات حتى الآن.</p>';
-      return;
-    }
-
-    reportsList.innerHTML = "";
-
-    data.forEach((report) => {
-      const item = document.createElement("div");
-      item.className = "report";
-
-      const date = new Date(report.created_at).toLocaleString("ar");
-
-      item.innerHTML = `
-        <strong>${escapeHtml(report.title)}</strong>
-        <br>
-        التطبيق: ${escapeHtml(report.app_name)}
-        <br>
-        النوع: ${escapeHtml(report.report_type)}
-        <br>
-        رقم التتبع: ${escapeHtml(report.tracking_code)}
-        <br>
-        الحالة: <span class="status">${escapeHtml(report.status)}</span>
-        <br>
-        البريد: ${escapeHtml(report.email_status || "غير محدد")}
-        <br>
-        <span class="muted">${escapeHtml(date)}</span>
-      `;
-
-      reportsList.appendChild(item);
+    const { error } = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: redirectUrl }
     });
+
+    if (error) throw error;
+
+  } catch (error) {
+    showMessage($("loginMessage"), error.message, "error");
+    $("googleBtn").disabled = false;
+    $("googleBtn").textContent = "تسجيل الدخول باستخدام Google";
+  }
+});
+
+db.auth.onAuthStateChange((event, session) => {
+  updateInterface(session?.user || null);
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("تعذر تسجيل الخروج: " + error.message);
+  } else {
+    updateInterface(null);
+  }
+});
+
+// ربط Gmail
+$("connectGmailBtn").addEventListener("click", async () => {
+  clearMessage($("gmailMessage"));
+
+  if (!currentUser) {
+    showMessage($("gmailMessage"), "سجّل الدخول أولاً.", "error");
+    return;
   }
 
-  function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, function (char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      }[char];
+  $("connectGmailBtn").disabled = true;
+  $("connectGmailBtn").textContent = "جارٍ فتح Google...";
+
+  try {
+    const { data, error } = await db.functions.invoke("gmail-connect", {
+      body: {}
     });
+
+    if (error) throw error;
+    if (!data?.url) throw new Error("لم يتم استلام رابط ربط Gmail.");
+
+    window.location.href = data.url;
+
+  } catch (error) {
+    showMessage($("gmailMessage"), error.message || "تعذر بدء ربط Gmail.", "error");
+    $("connectGmailBtn").disabled = false;
+    $("connectGmailBtn").textContent = "ربط حساب Gmail";
+  }
+});
+
+// إرسال بلاغ واحد بعد موافقة المستخدم
+$("reportForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage($("reportMessage"));
+
+  if (!currentUser) {
+    showMessage($("reportMessage"), "يرجى تسجيل الدخول أولاً.", "error");
+    return;
   }
 
-  document.getElementById("refreshBtn").addEventListener(
-    "click",
-    loadReports
-  );
+  const reportData = {
+    recipient: $("recipient").value.trim(),
+    app_name: $("appName").value.trim(),
+    report_type: $("reportType").value,
+    subject: $("title").value.trim(),
+    title: $("title").value.trim(),
+    message: $("description").value.trim(),
+    description: $("description").value.trim(),
+    evidence_url: $("evidence").value.trim() || null
+  };
 
-  checkLogin();
+  if (!gmailConnected) {
+    showMessage(
+      $("reportMessage"),
+      "يجب ربط حساب Gmail أولاً قبل إرسال البلاغ.",
+      "error"
+    );
+    return;
+  }
+
+  if (!confirm(
+    "هل راجعت تفاصيل البلاغ وتأكدت من صحتها؟\n\nسيتم إرسال رسالة واحدة من حساب Gmail المرتبط."
+  )) {
+    return;
+  }
+
+  $("submitBtn").disabled = true;
+  $("submitBtn").textContent = "جارٍ إرسال البلاغ...";
+
+  try {
+    const { data, error } = await db.functions.invoke("gmail-send", {
+      body: reportData
+    });
+
+    if (error) throw error;
+    if (data?.error) throw new Error(data.error);
+
+    let message = "تم إرسال البلاغ بنجاح من حساب Gmail المرتبط.";
+
+    if (data?.tracking_code) {
+      message += " رقم التتبع: " + data.tracking_code;
+    }
+
+    showMessage($("reportMessage"), message, "success");
+    $("reportForm").reset();
+    await loadReports();
+
+  } catch (error) {
+    console.error(error);
+
+    showMessage(
+      $("reportMessage"),
+      "تعذر إرسال البلاغ: " + (error.message || "حدث خطأ غير معروف"),
+      "error"
+    );
+
+  } finally {
+    $("submitBtn").disabled = false;
+    $("submitBtn").textContent = "مراجعة وإرسال البلاغ عبر Gmail";
+  }
+});
+
+// سجل البلاغات
+async function loadReports() {
+  if (!currentUser) return;
+
+  $("reportsList").innerHTML =
+    '<p class="muted">جارٍ تحميل البلاغات...</p>';
+
+  const { data, error } = await db
+    .from("reports")
+    .select("tracking_code, app_name, report_type, title, status, created_at, email_status")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("reportsList").textContent = "تعذر تحميل السجل: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    $("reportsList").innerHTML =
+      '<p class="muted">لا توجد بلاغات حتى الآن.</p>';
+    return;
+  }
+
+  $("reportsList").innerHTML = "";
+
+  data.forEach(report => {
+    const item = document.createElement("div");
+    item.className = "report";
+
+    item.innerHTML = `
+      <strong>${escapeHtml(report.title)}</strong>
+      <br>التطبيق: ${escapeHtml(report.app_name)}
+      <br>النوع: ${escapeHtml(report.report_type)}
+      <br>رقم التتبع: ${escapeHtml(report.tracking_code)}
+      <br>الحالة: <span class="status">${escapeHtml(report.status)}</span>
+      <br>حالة البريد: ${escapeHtml(report.email_status || "غير محدد")}
+      <br><span class="muted">${escapeHtml(new Date(report.created_at).toLocaleString("ar"))}</span>
+    `;
+
+    $("reportsList").appendChild(item);
+  });
+}
+
+$("refreshBtn").addEventListener("click", loadReports);
+
+checkLogin();
 </script>
 
 </body>
