@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,444 +9,521 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f3f6fc;
- color:#172b4d;
-}
-header{
- background:white;
- padding:17px 6%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- box-shadow:0 3px 15px #142b4d0c;
- position:sticky;
- top:0;
- z-index:5;
-}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f3f6fc;color:#172b4d}
+header{background:#fff;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 15px #142b4d0c;position:sticky;top:0;z-index:5}
 .logo{font-size:21px;font-weight:bold;color:#1557b8}
-.hero{
- text-align:center;
- padding:65px 18px;
- background:linear-gradient(135deg,#e1edff,#fff);
-}
+button{border:0;border-radius:10px;padding:13px 18px;background:#2463c5;color:white;font-weight:bold;font-family:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hero{text-align:center;padding:65px 18px;background:linear-gradient(135deg,#e1edff,#fff)}
 .hero h1{font-size:32px;color:#174b96}
 .hero p{color:#65748c;line-height:2;max-width:600px;margin:15px auto 25px}
 .container{max-width:760px;margin:25px auto;padding:0 15px}
-.card{
- background:white;
- border-radius:17px;
- padding:25px;
- margin-bottom:20px;
- box-shadow:0 5px 25px #18345a0b;
-}
+.card{background:white;border-radius:17px;padding:25px;margin-bottom:20px;box-shadow:0 5px 25px #18345a0b}
 h2{font-size:20px;margin-top:0}
 p{line-height:1.8}
-input,textarea,select{
- width:100%;
- padding:14px;
- margin:8px 0 17px;
- border:1px solid #dce4f0;
- border-radius:10px;
- font-family:inherit;
- font-size:15px;
- background:white;
-}
-textarea{min-height:120px;resize:vertical}
 label{font-size:14px;font-weight:bold}
-button{
- border:0;
- border-radius:10px;
- padding:13px 18px;
- background:#2463c5;
- color:white;
- font-weight:bold;
- font-family:inherit;
- cursor:pointer;
-}
-button:disabled{opacity:.55;cursor:not-allowed}
+input,textarea,select{width:100%;padding:14px;margin:8px 0 17px;border:1px solid #dce4f0;border-radius:10px;font-family:inherit;font-size:15px;background:white;color:#172b4d}
+textarea{min-height:120px;resize:vertical}
 .full{width:100%}
 .secondary{background:#eaf1ff;color:#2055b1}
 .hidden{display:none!important}
-.notice{
- padding:13px;
- border-radius:10px;
- background:#eef4ff;
- margin-top:15px;
- line-height:1.9;
- overflow-wrap:anywhere;
-}
+.notice{padding:13px;border-radius:10px;background:#eef4ff;margin-top:15px;line-height:1.9;overflow-wrap:anywhere}
 .success{background:#e8f8ef;color:#176b39}
 .error{background:#fff0f0;color:#a52b2b}
 .tabs{display:flex;gap:8px;margin-bottom:18px}
 .tabs button{flex:1}
-footer{text-align:center;padding:30px;color:#8794a8;font-size:13px}
 .small{font-size:13px;color:#718096}
+.report-item{border:1px solid #e5ebf5;border-radius:12px;padding:15px;margin-top:12px;overflow-wrap:anywhere}
+.report-item p{margin:7px 0}
+footer{text-align:center;padding:30px;color:#8794a8;font-size:13px}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">◈ كايروس للأطياف</div>
-<button id="headerLogin" onclick="goAuth()">تسجيل الدخول</button>
+  <div class="logo">◈ كايروس للأطياف</div>
+  <button id="headerLogin" onclick="goAuth()">تسجيل الدخول</button>
 </header>
 
 <section class="hero">
-<h1>منصة كايروس للأطياف</h1>
-<p>
-منصة لاستقبال البلاغات المتعلقة بالاحتيال الإلكتروني
-والمشاكل والانتهاكات داخل التطبيقات والخدمات الرقمية.
-</p>
-<button onclick="goReport()">تقديم بلاغ</button>
+  <h1>منصة كايروس للأطياف</h1>
+  <p>
+    منصة لاستقبال البلاغات المتعلقة بالاحتيال الإلكتروني
+    والمشاكل والانتهاكات داخل التطبيقات والخدمات الرقمية.
+  </p>
+  <button onclick="goReport()">تقديم بلاغ</button>
 </section>
 
 <main class="container">
 
-<!-- الحساب -->
-<section class="card" id="authCard">
-<h2>حساب المستخدم</h2>
-<p id="welcome">سجّل الدخول أو أنشئ حساباً جديداً للبدء.</p>
+  <!-- تسجيل الحساب -->
+  <section class="card" id="authCard">
+    <h2>حساب المستخدم</h2>
+    <p id="welcome">سجّل الدخول أو أنشئ حساباً جديداً للبدء.</p>
 
-<div class="tabs">
-<button onclick="showAuth('login')">دخول</button>
-<button class="secondary" onclick="showAuth('register')">حساب جديد</button>
-</div>
+    <div id="authFields">
+      <div class="tabs">
+        <button type="button" onclick="showAuth('login')">تسجيل الدخول</button>
+        <button type="button" class="secondary" onclick="showAuth('register')">حساب جديد</button>
+      </div>
 
-<div id="authFields">
-<label>البريد الإلكتروني</label>
-<input id="email" type="email" autocomplete="email"
-placeholder="example@email.com">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="email" placeholder="example@email.com">
 
-<label>كلمة المرور</label>
-<input id="password" type="password" minlength="8"
-autocomplete="current-password" placeholder="8 أحرف على الأقل">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" minlength="8" autocomplete="current-password" placeholder="8 أحرف على الأقل">
 
-<button class="full" id="authSubmit" onclick="login()">تسجيل الدخول</button>
+      <button class="full" id="authSubmit" type="button" onclick="login()">تسجيل الدخول</button>
 
-<button class="full secondary" style="margin-top:10px"
-onclick="resetPassword()">نسيت كلمة المرور؟</button>
-</div>
+      <button class="full secondary" style="margin-top:10px" type="button" onclick="resetPassword()">
+        نسيت كلمة المرور؟
+      </button>
+    </div>
 
-<button id="logoutBtn" class="full secondary hidden"
-onclick="logout()">تسجيل الخروج</button>
-<div id="authMessage" class="notice hidden"></div>
-</section>
+    <button id="logoutBtn" class="full secondary hidden" type="button" onclick="logout()">
+      تسجيل الخروج
+    </button>
 
-<!-- البلاغ -->
-<section class="card" id="reportCard">
-<h2>تقديم بلاغ جديد</h2>
-<p class="small">يرجى تقديم معلومات صحيحة وواضحة لتسهيل مراجعة البلاغ.</p>
+    <div id="authMessage" class="notice hidden" role="status"></div>
+  </section>
 
-<form id="reportForm">
-<label>اسم التطبيق أو الشركة</label>
-<input id="appName" required maxlength="100"
-placeholder="اسم التطبيق أو الشركة">
+  <!-- تقديم البلاغ -->
+  <section class="card" id="reportCard">
+    <h2>تقديم بلاغ جديد</h2>
+    <p class="small">يرجى تقديم معلومات صحيحة وواضحة لتسهيل مراجعة البلاغ.</p>
 
-<label>نوع البلاغ</label>
-<select id="reportType" required>
-<option value="">اختر نوع البلاغ</option>
-<option>احتيال إلكتروني</option>
-<option>سرقة حساب</option>
-<option>مشكلة تقنية</option>
-<option>انتهاك أو إساءة استخدام</option>
-<option>أخرى</option>
-</select>
+    <form id="reportForm">
+      <label for="appName">اسم التطبيق أو الشركة</label>
+      <input id="appName" required maxlength="100" placeholder="اسم التطبيق أو الشركة">
 
-<label>عنوان البلاغ</label>
-<input id="reportTitle" required maxlength="150"
-placeholder="عنوان مختصر للبلاغ">
+      <label for="reportType">نوع البلاغ</label>
+      <select id="reportType" required>
+        <option value="">اختر نوع البلاغ</option>
+        <option>احتيال إلكتروني</option>
+        <option>سرقة حساب</option>
+        <option>مشكلة تقنية</option>
+        <option>انتهاك أو إساءة استخدام</option>
+        <option>أخرى</option>
+      </select>
 
-<label>تفاصيل البلاغ</label>
-<textarea id="description" required maxlength="5000"
-placeholder="اشرح المشكلة بالتفصيل..."></textarea>
+      <label for="reportTitle">عنوان البلاغ</label>
+      <input id="reportTitle" required maxlength="150" placeholder="عنوان مختصر للبلاغ">
 
-<button class="full" id="submitBtn" type="submit">
-إرسال البلاغ
-</button>
-</form>
-<div id="reportMessage" class="notice hidden"></div>
-</section>
+      <label for="description">تفاصيل البلاغ</label>
+      <textarea id="description" required maxlength="5000" placeholder="اشرح المشكلة بالتفصيل..."></textarea>
 
-<!-- متابعة البلاغات -->
-<section class="card">
-<h2>بلاغاتي</h2>
-<p>يمكنك الاطلاع على البلاغات التي أرسلتها وحالات مراجعتها.</p>
-<button class="full secondary" onclick="loadReports()">تحديث البلاغات</button>
-<div id="myReports"></div>
-</section>
+      <button class="full" id="submitBtn" type="submit">إرسال البلاغ</button>
+    </form>
 
-<!-- البحث برقم التتبع -->
-<section class="card">
-<h2>متابعة برقم البلاغ</h2>
-<input id="trackingCode" placeholder="أدخل رقم التتبع">
-<button class="full" onclick="trackReport()">بحث</button>
-<div id="trackingResult" class="notice hidden"></div>
-</section>
+    <div id="reportMessage" class="notice hidden" role="status"></div>
+  </section>
+
+  <!-- بلاغاتي -->
+  <section class="card">
+    <h2>بلاغاتي</h2>
+    <p>يمكنك الاطلاع على البلاغات التي أرسلتها وحالات مراجعتها.</p>
+    <button class="full secondary" type="button" onclick="loadReports()">تحديث البلاغات</button>
+    <div id="myReports" class="small">سجّل الدخول لعرض بلاغاتك.</div>
+  </section>
+
+  <!-- متابعة البلاغ -->
+  <section class="card">
+    <h2>متابعة برقم البلاغ</h2>
+    <input id="trackingCode" placeholder="أدخل رقم التتبع">
+    <button class="full" type="button" onclick="trackReport()">بحث</button>
+    <div id="trackingResult" class="notice hidden" role="status"></div>
+  </section>
 
 </main>
 
 <footer>
-كايروس للأطياف © 2026
-<br>
-منصة استقبال ومراجعة البلاغات
+  كايروس للأطياف © 2026
+  <br>
+  منصة استقبال ومراجعة البلاغات
 </footer>
 
 <script>
-// إعداد الاتصال بقاعدة البيانات
+
+// =====================================
+// إعدادات Supabase
+// =====================================
+
 const SUPABASE_URL = "https://dsmhbqqchqepsrmpcwke.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzbWhicXFjaHFlc3JtcGN3a2UiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjYxNDE3MiwiZXhwIjoyMTEyMTkwMTcyfQ.4jGxHq4XxJI2eeA61ZLNRoN1aVmsFxyJ-kVbw1jyh2c";
+
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRzbWhicXFjaHFlcHNybXBjd2tlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MTQxNzIsImV4cCI6MjExMjE5MDE3Mn0.4jGxHq4XxJI2eeA61ZLNRoN1aVmsFxyJ-kVbw1jyh2c";
 
 const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_ANON_KEY
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
 );
 
 let currentUser = null;
 let authMode = 'login';
 
-function message(id,text,type=''){
- const el=document.getElementById(id);
- el.textContent=text;
- el.className='notice '+type;
- el.classList.remove('hidden');
-}
-
-function goAuth(){
- document.getElementById('authCard').scrollIntoView({behavior:'smooth'});
-}
-
-function goReport(){
- document.getElementById('reportCard').scrollIntoView({behavior:'smooth'});
-}
-
-function showAuth(mode){
- authMode=mode;
- document.getElementById('authSubmit').textContent=
- mode==='login'?'تسجيل الدخول':'إنشاء حساب جديد';
- document.getElementById('password').autocomplete=
- mode==='login'?'current-password':'new-password';
- document.getElementById('authMessage').classList.add('hidden');
-}
-
-async function login(){
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
-
- if(!email||!password){
-  message('authMessage','أدخل البريد وكلمة المرور','error');
-  return;
- }
-
- const {error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  message('authMessage',error.message,'error');
- }else{
-  message('authMessage','تم تسجيل الدخول بنجاح','success');
-  await loadUser();
- }
-}
-
-async function register(){
- const email=document.getElementById('email').value.trim();
- const password=document.getElementById('password').value;
-
- if(!email||password.length<8){
-  message('authMessage','أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل','error');
-  return;
- }
-
- const {data,error}=await db.auth.signUp({email,password});
-
- if(error){
-  message('authMessage',error.message,'error');
-  return;
- }
-
- if(data.session){
-  message('authMessage','تم إنشاء الحساب وتسجيل الدخول','success');
-  await loadUser();
- }else{
-  message('authMessage','تم إنشاء الحساب. افحص بريدك الإلكتروني لتأكيده قبل تسجيل الدخول.','success');
- }
-}
-
-async function resetPassword(){
- const email=document.getElementById('email').value.trim();
-
- if(!email){
-  message('authMessage','اكتب بريدك الإلكتروني أولاً','error');
-  return;
- }
-
- const {error}=await db.auth.resetPasswordForEmail(email,{
-  redirectTo:location.origin+location.pathname
- });
-
- message('authMessage',
- error?error.message:'إذا كان البريد مسجلاً، سيصلك رابط استعادة كلمة المرور.',
- error?'error':'success');
-}
-
-async function logout(){
- const {error}=await db.auth.signOut();
- if(error){
-  message('authMessage',error.message,'error');
- }else{
-  location.reload();
- }
-}
-
-async function loadUser(){
- const {data,error}=await db.auth.getUser();
- currentUser=data?.user||null;
-
- const welcome=document.getElementById('welcome');
- const logoutBtn=document.getElementById('logoutBtn');
- const authFields=document.getElementById('authFields');
- const headerLogin=document.getElementById('headerLogin');
-
- if(currentUser){
-  welcome.textContent='مرحباً بك، '+currentUser.email;
-  logoutBtn.classList.remove('hidden');
-  authFields.classList.add('hidden');
-  headerLogin.textContent='حسابي';
-  loadReports();
- }else{
-  welcome.textContent='سجّل الدخول أو أنشئ حساباً جديداً للبدء.';
-  logoutBtn.classList.add('hidden');
-  authFields.classList.remove('hidden');
-  headerLogin.textContent='تسجيل الدخول';
-  document.getElementById('myReports').textContent='سجّل الدخول لعرض بلاغاتك.';
- }
-}
-
-db.auth.onAuthStateChange((_event,session)=>{
- currentUser=session?.user||null;
- setTimeout(loadUser,0);
-});
-
-async function submitReport(event){
- event.preventDefault();
-
- if(!currentUser){
-  message('reportMessage','يرجى تسجيل الدخول أولاً','error');
-  goAuth();
-  return;
- }
-
- const btn=document.getElementById('submitBtn');
- btn.disabled=true;
- btn.textContent='جارٍ الإرسال...';
-
- const tracking='KAI-'+crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase();
-
- const {error}=await db.from('reports').insert({
-  tracking_code:tracking,
-  user_id:currentUser.id,
-  app_name:document.getElementById('appName').value.trim(),
-  report_type:document.getElementById('reportType').value,
-  title:document.getElementById('reportTitle').value.trim(),
-  description:document.getElementById('description').value.trim()
- });
-
- btn.disabled=false;
- btn.textContent='إرسال البلاغ';
-
- if(error){
-  message('reportMessage','تعذر إرسال البلاغ. '+error.message,'error');
-  return;
- }
-
- message('reportMessage','تم إرسال البلاغ بنجاح. رقم التتبع الخاص بك: '+tracking,'success');
- document.getElementById('reportForm').reset();
- loadReports();
-}
-
-document.getElementById('reportForm').addEventListener('submit',submitReport);
-
-const statusNames={
- pending:'قيد الانتظار',
- reviewing:'قيد المراجعة',
- accepted:'تم قبول البلاغ',
- rejected:'تم رفض البلاغ'
+const statusNames = {
+  pending: 'قيد الانتظار',
+  reviewing: 'قيد المراجعة',
+  accepted: 'تم قبول البلاغ',
+  rejected: 'تم رفض البلاغ'
 };
 
-async function loadReports(){
- if(!currentUser)return;
+// =====================================
+// وظائف مساعدة
+// =====================================
 
- const box=document.getElementById('myReports');
- box.textContent='جارٍ تحميل البلاغات...';
-
- const {data,error}=await db.from('reports')
- .select('tracking_code,title,app_name,status,created_at')
- .order('created_at',{ascending:false});
-
- if(error){
-  box.textContent='تعذر تحميل البلاغات: '+error.message;
-  return;
- }
-
- if(!data||data.length===0){
-  box.textContent='لا توجد بلاغات حتى الآن.';
-  return;
- }
-
- box.replaceChildren();
-
- data.forEach(report=>{
-  const card=document.createElement('div');
-  card.className='notice';
-  const title=document.createElement('strong');
-  title.textContent=report.title;
-  const details=document.createElement('p');
-  details.textContent=
-   'التطبيق: '+report.app_name+
-   ' | الحالة: '+(statusNames[report.status]||report.status);
-  const code=document.createElement('p');
-  code.textContent='رقم التتبع: '+report.tracking_code;
-  card.append(title,details,code);
-  box.appendChild(card);
- });
+function message(id, text, type = '') {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = 'notice ' + type;
+  el.classList.remove('hidden');
 }
 
-async function trackReport(){
- const code=document.getElementById('trackingCode').value.trim();
- const box=document.getElementById('trackingResult');
-
- if(!currentUser){
-  message('trackingResult','سجّل الدخول أولاً لمتابعة بلاغاتك.','error');
-  return;
- }
-
- if(!code){
-  message('trackingResult','أدخل رقم التتبع.','error');
-  return;
- }
-
- const {data,error}=await db.from('reports')
- .select('tracking_code,title,status,created_at')
- .eq('tracking_code',code)
- .maybeSingle();
-
- if(error||!data){
-  message('trackingResult','لم يتم العثور على البلاغ ضمن بلاغات حسابك.','error');
-  return;
- }
-
- message('trackingResult',
- 'عنوان البلاغ: '+data.title+
- ' | الحالة: '+(statusNames[data.status]||data.status)+
- ' | رقم التتبع: '+data.tracking_code,
- 'success');
+function goAuth() {
+  document.getElementById('authCard').scrollIntoView({behavior:'smooth'});
 }
 
-loadUser();
+function goReport() {
+  document.getElementById('reportCard').scrollIntoView({behavior:'smooth'});
+}
+
+// =====================================
+// تغيير وضع الحساب
+// =====================================
+
+function showAuth(mode) {
+  authMode = mode;
+
+  const submit = document.getElementById('authSubmit');
+
+  submit.textContent = mode === 'login'
+    ? 'تسجيل الدخول'
+    : 'إنشاء حساب جديد';
+
+  submit.onclick = mode === 'login'
+    ? login
+    : register;
+
+  document.getElementById('password').autocomplete =
+    mode === 'login' ? 'current-password' : 'new-password';
+
+  document.getElementById('authMessage').classList.add('hidden');
+}
+
+// =====================================
+// إنشاء حساب
+// =====================================
+
+async function register() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!email || password.length < 8) {
+    message('authMessage', 'أدخل بريداً صحيحاً وكلمة مرور من 8 أحرف على الأقل.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('authSubmit');
+  btn.disabled = true;
+
+  try {
+    const {data, error} = await db.auth.signUp({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      message('authMessage', 'تم إنشاء حسابك بنجاح.', 'success');
+    } else {
+      message('authMessage', 'تم إنشاء الحساب. يرجى فحص بريدك الإلكتروني لتأكيد التسجيل.', 'success');
+    }
+
+  } catch (error) {
+    message('authMessage', error.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// =====================================
+// تسجيل الدخول
+// =====================================
+
+async function login() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  if (!email || !password) {
+    message('authMessage', 'أدخل البريد الإلكتروني وكلمة المرور.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('authSubmit');
+  btn.disabled = true;
+
+  try {
+    const {error} = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    message('authMessage', 'تم تسجيل الدخول بنجاح.', 'success');
+
+  } catch (error) {
+    message('authMessage', error.message, 'error');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// =====================================
+// استعادة كلمة المرور
+// =====================================
+
+async function resetPassword() {
+  const email = document.getElementById('email').value.trim();
+
+  if (!email) {
+    message('authMessage', 'أدخل بريدك الإلكتروني أولاً.', 'error');
+    return;
+  }
+
+  try {
+    const {error} = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: location.origin + location.pathname
+    });
+
+    if (error) throw error;
+
+    message('authMessage', 'إذا كان البريد مسجلاً، سيصلك رابط استعادة كلمة المرور.', 'success');
+
+  } catch (error) {
+    message('authMessage', error.message, 'error');
+  }
+}
+
+// =====================================
+// تسجيل الخروج
+// =====================================
+
+async function logout() {
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    message('authMessage', error.message, 'error');
+    return;
+  }
+
+  message('authMessage', 'تم تسجيل الخروج.', 'success');
+}
+
+// =====================================
+// تحديث واجهة المستخدم
+// =====================================
+
+function updateUserInterface() {
+  const welcome = document.getElementById('welcome');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const authFields = document.getElementById('authFields');
+  const headerLogin = document.getElementById('headerLogin');
+
+  if (currentUser) {
+    welcome.textContent = 'مرحباً بك، ' + currentUser.email;
+    logoutBtn.classList.remove('hidden');
+    authFields.classList.add('hidden');
+    headerLogin.textContent = 'حسابي';
+    loadReports();
+  } else {
+    welcome.textContent = 'سجّل الدخول أو أنشئ حساباً جديداً للبدء.';
+    logoutBtn.classList.add('hidden');
+    authFields.classList.remove('hidden');
+    headerLogin.textContent = 'تسجيل الدخول';
+    document.getElementById('myReports').textContent = 'سجّل الدخول لعرض بلاغاتك.';
+  }
+}
+
+// =====================================
+// تحميل المستخدم والجلسة
+// =====================================
+
+async function initializeApp() {
+  const {data, error} = await db.auth.getSession();
+
+  if (error) {
+    message('authMessage', error.message, 'error');
+    return;
+  }
+
+  currentUser = data.session?.user || null;
+  updateUserInterface();
+}
+
+db.auth.onAuthStateChange((_event, session) => {
+  currentUser = session?.user || null;
+  updateUserInterface();
+});
+
+// =====================================
+// إرسال بلاغ جديد
+// =====================================
+
+async function submitReport(event) {
+  event.preventDefault();
+
+  if (!currentUser) {
+    message('reportMessage', 'يرجى تسجيل الدخول أولاً.', 'error');
+    goAuth();
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'جارٍ إرسال البلاغ...';
+
+  try {
+    const tracking = 'KAI-' +
+      crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase();
+
+    const {error} = await db.from('reports').insert({
+      tracking_code: tracking,
+      user_id: currentUser.id,
+      app_name: document.getElementById('appName').value.trim(),
+      report_type: document.getElementById('reportType').value,
+      title: document.getElementById('reportTitle').value.trim(),
+      description: document.getElementById('description').value.trim()
+    });
+
+    if (error) throw error;
+
+    message(
+      'reportMessage',
+      'تم إرسال البلاغ بنجاح. رقم التتبع الخاص بك: ' + tracking + '. احتفظ به.',
+      'success'
+    );
+
+    document.getElementById('reportForm').reset();
+    await loadReports();
+
+  } catch (error) {
+    message('reportMessage', 'تعذر إرسال البلاغ: ' + error.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إرسال البلاغ';
+  }
+}
+
+document.getElementById('reportForm').addEventListener('submit', submitReport);
+
+// =====================================
+// عرض بلاغات المستخدم
+// =====================================
+
+async function loadReports() {
+  const box = document.getElementById('myReports');
+
+  if (!currentUser) {
+    box.textContent = 'سجّل الدخول لعرض بلاغاتك.';
+    return;
+  }
+
+  box.textContent = 'جارٍ تحميل البلاغات...';
+
+  try {
+    const {data, error} = await db.from('reports')
+      .select('tracking_code,title,app_name,status,created_at')
+      .eq('user_id', currentUser.id)
+      .order('created_at', {ascending:false});
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      box.textContent = 'لا توجد بلاغات حتى الآن.';
+      return;
+    }
+
+    box.replaceChildren();
+
+    data.forEach(report => {
+      const card = document.createElement('div');
+      card.className = 'report-item';
+
+      const title = document.createElement('strong');
+      title.textContent = report.title;
+
+      const app = document.createElement('p');
+      app.textContent = 'التطبيق: ' + report.app_name;
+
+      const status = document.createElement('p');
+      status.textContent = 'الحالة: ' +
+        (statusNames[report.status] || report.status);
+
+      const code = document.createElement('p');
+      code.textContent = 'رقم التتبع: ' + report.tracking_code;
+
+      card.append(title, app, status, code);
+      box.appendChild(card);
+    });
+
+  } catch (error) {
+    box.textContent = 'تعذر تحميل البلاغات: ' + error.message;
+  }
+}
+
+// =====================================
+// متابعة البلاغ برقم التتبع
+// =====================================
+
+async function trackReport() {
+  const code = document.getElementById('trackingCode').value.trim();
+
+  if (!currentUser) {
+    message('trackingResult', 'سجّل الدخول أولاً لمتابعة بلاغاتك.', 'error');
+    return;
+  }
+
+  if (!code) {
+    message('trackingResult', 'أدخل رقم التتبع.', 'error');
+    return;
+  }
+
+  try {
+    const {data, error} = await db.from('reports')
+      .select('tracking_code,title,status,created_at')
+      .eq('tracking_code', code)
+      .eq('user_id', currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      message('trackingResult', 'لم يتم العثور على البلاغ ضمن بلاغات حسابك.', 'error');
+      return;
+    }
+
+    message(
+      'trackingResult',
+      'عنوان البلاغ: ' + data.title +
+      ' | الحالة: ' + (statusNames[data.status] || data.status) +
+      ' | رقم التتبع: ' + data.tracking_code,
+      'success'
+    );
+
+  } catch (error) {
+    message('trackingResult', error.message, 'error');
+  }
+}
+
+// =====================================
+// تشغيل الموقع
+// =====================================
+
 showAuth('login');
-</script>
+initializeApp();
 
+</script>
 </body>
 </html>
