@@ -1,1 +1,61 @@
 
+name: Install Complete Kairos Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract and install project
+        run: |
+          set -euo pipefail
+          test -f KairosReports-Android-Complete.zip
+          mkdir -p /tmp/kairos-project
+          unzip -q KairosReports-Android-Complete.zip -d /tmp/kairos-project
+          test -d /tmp/kairos-project/KairosReportsComplete
+          cp -a /tmp/kairos-project/KairosReportsComplete/. .
+          rm -f KairosReports-Android-Complete.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Install complete Kairos Android project v2"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+
+      - name: Build APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KairosReports-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+
